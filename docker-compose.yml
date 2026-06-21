@@ -1,0 +1,38 @@
+services:
+  # ── Binary Server (BufferPool + native http) ──────────────
+  binary-server:
+    build: .
+    container_name: layra-binary
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+    command: node src/servers/binary-server.js
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 5s
+      timeout: 3s
+      start_period: 10s
+      retries: 5
+
+  # ── Fastify Server (JSON baseline) ──────────────────────
+  fastify-server:
+    build: .
+    container_name: layra-fastify
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+    command: node src/servers/fastify-server.js
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3002/health"]
+      interval: 5s
+      timeout: 3s
+      start_period: 10s
+      retries: 5
+
+  # ── Tests (run via: docker compose run --rm test) ────────
+  test:
+    build: .
+    container_name: layra-test
+    command: node --expose-gc tests/optimization.test.js

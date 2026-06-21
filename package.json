@@ -1,0 +1,27 @@
+{
+  "name": "layra-article",
+  "version": "1.0.0",
+  "description": "High-Performance Binary RPC for Node.js — demo project for the article",
+  "type": "commonjs",
+  "scripts": {
+    "start:binary": "node src/servers/binary-server.js",
+    "start:fastify": "node src/servers/fastify-server.js",
+    "bench": "node benchmarks/run-benchmark.js",
+    "bench:binary": "node benchmarks/run-benchmark.js --binary",
+    "bench:fastify": "node benchmarks/run-benchmark.js --fastify",
+    "bench:both": "node benchmarks/run-benchmark.js --both",
+    "bench:clinic": "node benchmarks/run-clinic.js",
+    "test": "node --expose-gc tests/optimization.test.js",
+    "test:all": "node --expose-gc tests/buffer-pool.test.js && node --expose-gc tests/dto.test.js && node --expose-gc tests/optimization.test.js",
+    "generate-payload": "node benchmarks/generate-payload.js",
+    "report": "node benchmarks/generate-report.js && echo '📊 Report: results/report.html'",
+    "rocket_to_the_space": "bash scripts/rocket.sh"
+  },
+  "dependencies": {
+    "fastify": "^5.8.5"
+  },
+  "devDependencies": {
+    "autocannon": "^7.15.0",
+    "clinic": "^13.0.0"
+  }
+}
